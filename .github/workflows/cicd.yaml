@@ -44,6 +44,7 @@ jobs:
         uses: actions/checkout@v4
   
       - name: debug-step
+        shell: . "C:/Program Files/Git/bin/bash.exe" -c {0}
         run: |
           set +eux
           echo ~
@@ -52,7 +53,7 @@ jobs:
       - name: Download artifact
         uses: actions/download-artifact@v4
         with:
-          name: application-build
+          name: application-artifact
           path: ~/.gh-artifacts/
 
       - name: Inspect downloaded files
