@@ -43,7 +43,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: debug-step
-        shell: bash
+        shell: \"C:/Program Files/Git/bin/bash.exe\" --noprofile --norc -e -o pipefail {0}
         run: |
           set -eux
           echo ~
@@ -56,12 +56,12 @@ jobs:
           path: ~/.gh-artifacts/
 
       - name: Inspect downloaded files
-        shell: bash
+        shell: \"C:/Program Files/Git/bin/bash.exe\" --noprofile --norc -e -o pipefail {0}
         run: |
           ls ~/.gh-artifacts/
 
       - name: Deploy locally
-        shell: bash
+        shell: \"C:/Program Files/Git/bin/bash.exe\" --noprofile --norc -e -o pipefail {0}
         run: |
           echo "Deploying application on Windows"
 
@@ -82,7 +82,7 @@ jobs:
           role-session-name: github-artifact-deploy
 
       - name: Verify AWS identity
-        shell: bash
+        shell: \"C:/Program Files/Git/bin/bash.exe\" --noprofile --norc -e -o pipefail {0}
         env:
           AWS_ENDPOINT_URL: https://127.0.0.1:9297
           AWS_SHARED_CREDENTIALS_FILE: ~/.aws/emulator/9297/emulator_credentials
@@ -95,7 +95,7 @@ jobs:
         run: aws sts get-caller-identity
 
       - name: Upload release artifacts
-        shell: bash
+        shell: \"C:/Program Files/Git/bin/bash.exe\" --noprofile --norc -e -o pipefail {0}
         env:
           AWS_ENDPOINT_URL: https://127.0.0.1:9297
           AWS_SHARED_CREDENTIALS_FILE: ~/.aws/emulator/9297/emulator_credentials
