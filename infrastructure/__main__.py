@@ -79,6 +79,8 @@ artifact_policy = aws.iam.RolePolicy(
 )
 
 pulumi.export("bucket.id", bucket.id)
+pulumi.export("github_oidc.id", github_oidc.id)
+pulumi.export("artifact_policy.id", artifact_policy.id)
 pulumi.export("deploymentRoleArn", deployment_role.arn)
 pulumi.export("account_id", account_id)
 pulumi.export("region", region)
