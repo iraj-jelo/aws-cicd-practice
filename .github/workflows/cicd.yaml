@@ -43,8 +43,7 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
   
-      - name: debug
-        shell: bash
+      - name: debug-step
         run: |
           set +eux
           echo ~
