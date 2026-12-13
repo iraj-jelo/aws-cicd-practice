@@ -1,0 +1,57 @@
+encryptionsalt: v1:FZtsvV4m59M=:v1:5newNKQEVpGfPdk9:KpXuwGzvjMC2FxvCQorOt63a/zAoyw==
+config:
+  infrastructure:accountId: "000000000000"
+  infrastructure:githubOwner: iraj-jelo
+  infrastructure:githubRepo: aws-cicd-practice
+  infrastructure:artifactBucket: artifacts
+  aws:region: us-east-1
+  aws:insecure: "true"
+  aws:accessKey: EMULATOR6DF0A88A65AD
+  aws:secretKey: B35D25C41EBD8C8779168BA05C021A611A807368
+  aws:skipCredentialsValidation: "true"
+  aws:skipRequestingAccountId: "true"
+  aws:skipMetadataApiCheck: "true"
+  aws:s3UsePathStyle: "true"
+  aws:endpoints:
+    - acm: https://localhost:9297
+    - apigateway: https://localhost:9297
+    - appsync: https://localhost:9297
+    - athena: https://localhost:9297
+    - bedrock: https://localhost:9297
+    - bedrockagent: https://localhost:9297
+    - cloudformation: https://localhost:9297
+    - cloudfront: https://localhost:9297
+    - cloudwatch: https://localhost:9297
+    - codebuild: https://localhost:9297
+    - cognitoidentity: https://localhost:9297
+    - cognitoidp: https://localhost:9297
+    - dynamodb: https://localhost:9297
+    - ec2: https://localhost:9297
+    - ecr: https://localhost:9297
+    - ecs: https://localhost:9297
+    - efs: https://localhost:9297
+    - elasticache: https://localhost:9297
+    - elbv2: https://localhost:9297
+    - emr: https://localhost:9297
+    - events: https://localhost:9297
+    - firehose: https://localhost:9297
+    - glue: https://localhost:9297
+    - iam: https://localhost:9297
+    - kafka: https://localhost:9297
+    - kinesis: https://localhost:9297
+    - kms: https://localhost:9297
+    - lambda: https://localhost:9297
+    - logs: https://localhost:9297
+    - rds: https://localhost:9297
+    - route53: https://localhost:9297
+    - s3: https://localhost:9297
+    - s3control: https://localhost:9297
+    - secretsmanager: https://localhost:9297
+    - ses: https://localhost:9297
+    - sesv2: https://localhost:9297
+    - sns: https://localhost:9297
+    - sqs: https://localhost:9297
+    - ssm: https://localhost:9297
+    - stepfunctions: https://localhost:9297
+    - sts: https://localhost:9297
+    - wafv2: https://localhost:9297
