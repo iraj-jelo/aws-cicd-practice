@@ -58,8 +58,7 @@ jobs:
         shell: bash
         run: |
           set -eux
-          echo ~
-          echo $PWD
+          env | grep aws
 
       - name: Download artifact
         uses: actions/download-artifact@v4
