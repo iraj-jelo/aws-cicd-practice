@@ -86,7 +86,16 @@ jobs:
 
       - name: Verify AWS identity
         shell: bash
-        run: aws sts get-caller-identity
+        run: |
+          export AWS_ENDPOINT_URL=$AWS_ENDPOINT_URL
+          export AWS_REGION=$AWS_REGION
+          export AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION
+          export AWS_CA_BUNDLE=$AWS_CA_BUNDLE
+          export AWS_SHARED_CREDENTIALS_FILE=$CREDENTIALS_FILE
+          export AWS_CONFIG_FILE=$CONFIG_FILE
+          export AWS_EC2_METADATA_DISABLED=$AWS_EC2_METADATA_DISABLED
+          export AWS_DISABLE_HOST_PREFIX_INJECTION=$AWS_DISABLE_HOST_PREFIX_INJECTION
+          aws sts get-caller-identity
 
       - name: Upload release artifacts
         shell: bash
