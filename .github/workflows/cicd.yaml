@@ -44,9 +44,9 @@ jobs:
         uses: actions/checkout@v4
   
       - name: debug-step
-        shell: . "C:/Program Files/Git/bin/bash.exe" -c {0}
+        shell: '"C:/Program Files/Git/bin/bash.exe" --noprofile --norc -e -o pipefail {0}'
         run: |
-          set +eux
+          set -eux
           echo ~
           echo $PWD
 
@@ -57,13 +57,12 @@ jobs:
           path: ~/.gh-artifacts/
 
       - name: Inspect downloaded files
-        shell: bash
+        shell: '"C:/Program Files/Git/bin/bash.exe" --noprofile --norc -e -o pipefail {0}'
         run: |
           ls  ~/.gh-artifacts/
-          Get-Content C:\deployment\app\app.txt
 
       - name: Deploy locally
-        shell: bash
+        shell: '"C:/Program Files/Git/bin/bash.exe" --noprofile --norc -e -o pipefail {0}'
         run: |
           echo "Deploying application on Windows"
 
@@ -84,9 +83,28 @@ jobs:
           role-session-name: github-artifact-deploy
 
       - name: Verify AWS identity
+        shell: '"C:/Program Files/Git/bin/bash.exe" --noprofile --norc -e -o pipefail {0}'
+        env:
+          AWS_ENDPOINT_URL: https://127.0.0.1:9297
+          AWS_SHARED_CREDENTIALS_FILE: ~/.aws/emulator/9297/emulator_credentials
+          AWS_CONFIG_FILE: ~/.aws/emulator/9297/config
+          AWS_CA_BUNDLE: ~/.aws/emulator/9297/ca.pem
+          AWS_EC2_METADATA_DISABLED: true
+          AWS_DISABLE_HOST_PREFIX_INJECTION: true
+          AWS_REGION: us-east-1
+          AWS_DEFAULT_REGION: us-east-1
         run: aws sts get-caller-identity
 
       - name: Upload release artifacts
+        env:
+          AWS_ENDPOINT_URL: https://127.0.0.1:9297
+          AWS_SHARED_CREDENTIALS_FILE: ~/.aws/emulator/9297/emulator_credentials
+          AWS_CONFIG_FILE: ~/.aws/emulator/9297/config
+          AWS_CA_BUNDLE: ~/.aws/emulator/9297/ca.pem
+          AWS_EC2_METADATA_DISABLED: true
+          AWS_DISABLE_HOST_PREFIX_INJECTION: true
+          AWS_REGION: us-east-1
+          AWS_DEFAULT_REGION: us-east-1
         run: |
           aws s3 cp ~/.gh-artifacts/ \
             s3://artifacts/releases/ \
