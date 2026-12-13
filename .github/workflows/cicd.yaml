@@ -38,6 +38,18 @@ jobs:
   deploy:
     runs-on: self-hosted
     needs: build
+    env:
+      CA_BUNDLE: "$HOME/.aws/emulator/9297/ca.pem"
+      CREDENTIALS_FILE: "$HOME/.aws/emulator/9297/emulator_credentials"
+      CONFIG_FILE: "$HOME/.aws/emulator/9297/config"
+      AWS_ENDPOINT_URL: https://127.0.0.1:9297
+      AWS_REGION: us-east-1
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_CA_BUNDLE: $CA_BUNDLE
+      AWS_SHARED_CREDENTIALS_FILE: $CREDENTIALS_FILE
+      AWS_CONFIG_FILE: $CONFIG_FILE
+      AWS_EC2_METADATA_DISABLED: true
+      AWS_DISABLE_HOST_PREFIX_INJECTION: true
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -65,48 +77,22 @@ jobs:
         run: |
           echo "Deploying application on Windows"
 
-      - name: Configure local AWS emulator certificates
-        shell: bash
-        run: |
-          CA_BUNDLE="$(cygpath -w "$HOME/.aws/emulator/9297/ca.pem")"
-          CREDENTIALS_FILE="$(cygpath -w "$HOME/.aws/emulator/9297/emulator_credentials")"
-          CONFIG_FILE="$(cygpath -w "$HOME/.aws/emulator/9297/config")"
-          cat >> "$GITHUB_ENV" <<EOF
-          NODE_EXTRA_CA_CERTS=$CA_BUNDLE
-          AWS_CA_BUNDLE=$CA_BUNDLE
-          AWS_SHARED_CREDENTIALS_FILE=$CREDENTIALS_FILE
-          AWS_CONFIG_FILE=$CONFIG_FILE
-          AWS_EC2_METADATA_DISABLED=true
-          AWS_DISABLE_HOST_PREFIX_INJECTION=true
-          EOF
-
-      - name: Configure AWS credentials using OIDC
-        uses: aws-actions/configure-aws-credentials@v6
-        env:
-          AWS_ENDPOINT_URL: https://127.0.0.1:9297
-          AWS_REGION: us-east-1
-          AWS_DEFAULT_REGION: us-east-1
-        with:
-          role-to-assume: arn:aws:iam::000000000000:role/github-artifact-deployer
-          aws-region: us-east-1
-          role-session-name: github-artifact-deploy
-          sts-endpoint: https://127.0.0.1:9297
+      # production
+      # - name: Configure AWS credentials using OIDC
+      #   uses: aws-actions/configure-aws-credentials@v6
+      #   with:
+      #     role-to-assume: arn:aws:iam::000000000000:role/github-artifact-deployer
+      #     aws-region: us-east-1
+      #     role-session-name: github-artifact-deploy
 
       - name: Verify AWS identity
         shell: bash
-        env:
-          AWS_ENDPOINT_URL: https://127.0.0.1:9297
-          AWS_REGION: us-east-1
-          AWS_DEFAULT_REGION: us-east-1
         run: aws sts get-caller-identity
 
       - name: Upload release artifacts
         shell: bash
-        env:
-          AWS_ENDPOINT_URL: https://127.0.0.1:9297
-          AWS_REGION: us-east-1
-          AWS_DEFAULT_REGION: us-east-1
         run: |
           aws s3 cp ~/.gh-artifacts/ \
             s3://artifacts/releases/ \
             --recursive
+            --profile dev
