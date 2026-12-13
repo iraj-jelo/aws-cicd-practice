@@ -78,11 +78,10 @@ jobs:
           AWS_CONFIG_FILE=$CONFIG_FILE
           AWS_EC2_METADATA_DISABLED=true
           AWS_DISABLE_HOST_PREFIX_INJECTION=true
-          NODE_TLS_REJECT_UNAUTHORIZED=0
           EOF
 
       - name: Configure AWS credentials using OIDC
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@v6
         env:
           AWS_ENDPOINT_URL: https://127.0.0.1:9297
           AWS_REGION: us-east-1
@@ -91,6 +90,7 @@ jobs:
           role-to-assume: arn:aws:iam::000000000000:role/github-artifact-deployer
           aws-region: us-east-1
           role-session-name: github-artifact-deploy
+          sts-endpoint: https://127.0.0.1:9297
 
       - name: Verify AWS identity
         shell: bash
