@@ -78,6 +78,7 @@ jobs:
           AWS_CONFIG_FILE=$CONFIG_FILE
           AWS_EC2_METADATA_DISABLED=true
           AWS_DISABLE_HOST_PREFIX_INJECTION=true
+          NODE_TLS_REJECT_UNAUTHORIZED=0
           EOF
 
       - name: Configure AWS credentials using OIDC
