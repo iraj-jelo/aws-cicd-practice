@@ -1,0 +1,94 @@
+
+name: Deploy artifacts
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build:
+    name: Create sample artifact
+    runs-on: ubuntu-latest
+    steps:
+      - name: Create a sample Markdown file
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p output
+          cat > output/deployment-note.md <<EOF
+          # Sample deployment artifact
+
+          Created by GitHub Actions on $(date -u '+%Y-%m-%dT%H:%M:%SZ').
+          Repository: $GITHUB_REPOSITORY
+          Commit: $GITHUB_SHA
+          EOF
+          cat output/deployment-note.md
+
+      - name: Upload artifact for the deploy job
+        uses: actions/upload-artifact@v4
+        with:
+          name: deployment-artifact
+          path: output/deployment-note.md
+          if-no-files-found: error
+
+  deploy:
+    runs-on: self-hosted
+    needs: build
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+  
+      - name: debug
+        shell: bash
+        run: |
+          set +eux
+          echo ~
+          echo $PWD
+
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: application-build
+          path: ~/.gh-artifacts/
+
+      - name: Inspect downloaded files
+        shell: bash
+        run: |
+          ls  ~/.gh-artifacts/
+          Get-Content C:\deployment\app\app.txt
+
+      - name: Deploy locally
+        shell: bash
+        run: |
+          echo "Deploying application on Windows"
+
+      - name: Configure AWS credentials using OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        env:
+          AWS_ENDPOINT_URL: https://127.0.0.1:9297
+          AWS_SHARED_CREDENTIALS_FILE: ~/.aws/emulator/9297/emulator_credentials
+          AWS_CONFIG_FILE: ~/.aws/emulator/9297/config
+          AWS_CA_BUNDLE: ~/.aws/emulator/9297/ca.pem
+          AWS_EC2_METADATA_DISABLED: true
+          AWS_DISABLE_HOST_PREFIX_INJECTION: true
+          AWS_REGION: us-east-1
+          AWS_DEFAULT_REGION: us-east-1
+        with:
+          role-to-assume: arn:aws:iam::000000000000:role/github-artifact-deployer
+          aws-region: us-east-1
+          role-session-name: github-artifact-deploy
+
+      - name: Verify AWS identity
+        run: aws sts get-caller-identity
+
+      - name: Upload release artifacts
+        run: |
+          aws s3 cp ~/.gh-artifacts/ \
+            s3://artifacts/releases/ \
+            --recursive
+
