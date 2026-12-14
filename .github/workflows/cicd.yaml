@@ -38,38 +38,33 @@ jobs:
   deploy:
     runs-on: self-hosted
     needs: build
-    env:
-      CA_BUNDLE: "$HOME/.aws/emulator/9297/ca.pem"
-      CREDENTIALS_FILE: "$HOME/.aws/emulator/9297/emulator_credentials"
-      CONFIG_FILE: "$HOME/.aws/emulator/9297/config"
-      AWS_ENDPOINT_URL: https://127.0.0.1:9297
-      AWS_REGION: us-east-1
-      AWS_DEFAULT_REGION: us-east-1
-      AWS_CA_BUNDLE: $CA_BUNDLE
-      AWS_SHARED_CREDENTIALS_FILE: $CREDENTIALS_FILE
-      AWS_CONFIG_FILE: $CONFIG_FILE
-      AWS_EC2_METADATA_DISABLED: true
-      AWS_DISABLE_HOST_PREFIX_INJECTION: true
     steps:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: debug-step
+      - name: configure-aws-envs
         shell: bash
         run: |
           set -eux
-          env | grep aws
+
+          CA_BUNDLE="$HOME/.aws/emulator/9297/ca.pem"
+          CREDENTIALS_FILE="$HOME/.aws/emulator/9297/emulator_credentials"
+
+          echo "CONFIG_FILE=$HOME/.aws/emulator/9297/config" >> "$GITHUB_ENV"
+          echo "AWS_ENDPOINT_URL=https://127.0.0.1:9297" >> "$GITHUB_ENV"
+          echo "AWS_REGION=us-east-1" >> "$GITHUB_ENV"
+          echo "AWS_DEFAULT_REGION=us-east-1" >> "$GITHUB_ENV"
+          echo "AWS_CA_BUNDLE=$CA_BUNDLE" >> "$GITHUB_ENV"
+          echo "AWS_SHARED_CREDENTIALS_FILE=$CREDENTIALS_FILE" >> "$GITHUB_ENV"
+          echo "AWS_CONFIG_FILE=$CONFIG_FILE" >> "$GITHUB_ENV"
+          echo "AWS_EC2_METADATA_DISABLED=true" >> "$GITHUB_ENV"
+          echo "AWS_DISABLE_HOST_PREFIX_INJECTION=true" >> "$GITHUB_ENV"         
 
       - name: Download artifact
         uses: actions/download-artifact@v4
         with:
           name: deployment-artifact
-          path: ~/.gh-artifacts/
-
-      - name: Inspect downloaded files
-        shell: bash
-        run: |
-          ls ~/.gh-artifacts/
+          path: $PWD/dist/
 
       - name: Deploy locally
         shell: bash
@@ -88,14 +83,6 @@ jobs:
         shell: bash
         run: |
           set -eux
-          export AWS_ENDPOINT_URL=$AWS_ENDPOINT_URL
-          export AWS_REGION=$AWS_REGION
-          export AWS_DEFAULT_REGION=$AWS_DEFAULT_REGION
-          export AWS_CA_BUNDLE=$AWS_CA_BUNDLE
-          export AWS_SHARED_CREDENTIALS_FILE=$CREDENTIALS_FILE
-          export AWS_CONFIG_FILE=$CONFIG_FILE
-          export AWS_EC2_METADATA_DISABLED=$AWS_EC2_METADATA_DISABLED
-          export AWS_DISABLE_HOST_PREFIX_INJECTION=$AWS_DISABLE_HOST_PREFIX_INJECTION
           cat $AWS_CA_BUNDLE
           cat $CONFIG_FILE
           aws sts get-caller-identity
@@ -103,7 +90,7 @@ jobs:
       - name: Upload release artifacts
         shell: bash
         run: |
-          aws s3 cp ~/.gh-artifacts/ \
+          aws s3 cp $PWD/dist/ \
             s3://artifacts/releases/ \
             --recursive
             --profile dev
