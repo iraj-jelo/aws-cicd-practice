@@ -64,14 +64,14 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: deployment-artifact
-          path: $PWD/dist/
+          path: ./dist/
 
       - name: Deploy locally
         shell: bash
         run: |
           echo "Deploying application on Windows"
 
-      # production
+      # for production:
       # - name: Configure AWS credentials using OIDC
       #   uses: aws-actions/configure-aws-credentials@v6
       #   with:
@@ -82,15 +82,12 @@ jobs:
       - name: Verify AWS identity
         shell: bash
         run: |
-          set -eux
-          cat $AWS_CA_BUNDLE
-          cat $AWS_CONFIG_FILE
           aws sts get-caller-identity
 
       - name: Upload release artifacts
         shell: bash
         run: |
-          aws s3 cp $PWD/dist/ \
+          aws s3 cp ./dist/ \
             s3://artifacts/releases/ \
             --recursive
-            --profile dev
+
