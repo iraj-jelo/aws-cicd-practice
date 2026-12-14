@@ -1,7 +1,7 @@
 <img width="2412" height="1025" alt="image" src="https://github.com/user-attachments/assets/3b823222-4671-46aa-ab74-81af607e5cc6" />
 
 
-# AWS CI/CD Practice
+# AWS CI/CD for developing/testing purposes 
 
 A small AWS identity and artifact setup for practicing CI/CD with Pulumi and GitHub Actions.
 
