@@ -49,8 +49,8 @@ jobs:
 
           CA_BUNDLE="$HOME/.aws/emulator/9297/ca.pem"
           CREDENTIALS_FILE="$HOME/.aws/emulator/9297/emulator_credentials"
+          CONFIG_FILE="$HOME/.aws/emulator/9297/config"
 
-          echo "CONFIG_FILE=$HOME/.aws/emulator/9297/config" >> "$GITHUB_ENV"
           echo "AWS_ENDPOINT_URL=https://127.0.0.1:9297" >> "$GITHUB_ENV"
           echo "AWS_REGION=us-east-1" >> "$GITHUB_ENV"
           echo "AWS_DEFAULT_REGION=us-east-1" >> "$GITHUB_ENV"
