@@ -1,4 +1,4 @@
-<img width="2412" height="1059" alt="image" src="https://github.com/user-attachments/assets/21d10bf0-4cdc-47ad-ba5d-8a8747703d5f" />
+<img width="2412" height="1025" alt="image" src="https://github.com/user-attachments/assets/3b823222-4671-46aa-ab74-81af607e5cc6" />
 
 
 # AWS CI/CD Practice
