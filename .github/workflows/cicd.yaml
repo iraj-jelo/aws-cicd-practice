@@ -84,7 +84,7 @@ jobs:
         run: |
           set -eux
           cat $AWS_CA_BUNDLE
-          cat $CONFIG_FILE
+          cat $AWS_CONFIG_FILE
           aws sts get-caller-identity
 
       - name: Upload release artifacts
